@@ -5,13 +5,14 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import javax.annotation.Resource;
 import java.util.concurrent.TimeUnit;
 
 @Slf4j
-//@SpringBootTest
+@SpringBootTest
 public class RedissonTest {
 
 /*
@@ -63,5 +64,11 @@ public class RedissonTest {
         }
     }
 */
+    @Resource
+    private RabbitTemplate rabbitTemplate;
+    @Test
+    void testMessage(){
+       // rabbitTemplate.convertAndSend("hmdianping.direct","direct.seckill", "hello, world");
+    }
 
 }
